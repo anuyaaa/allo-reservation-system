@@ -1,36 +1,155 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Allo Inventory Reservation System
 
-## Getting Started
+A full-stack inventory reservation platform built using Next.js, Prisma, Supabase, and PostgreSQL.
 
-First, run the development server:
+This system allows users to reserve inventory items, confirm purchases, release reservations, and automatically clean expired reservations using lazy expiry cleanup logic.
 
-```bash
+---
+
+# Features
+
+- Real-time inventory reservation system
+- Product inventory tracking
+- Reservation confirmation and cancellation
+- Automatic reservation expiry cleanup
+- Transaction-based reservation handling
+- REST API architecture
+- Full-stack Next.js application
+- PostgreSQL database hosted on Supabase
+- Prisma ORM integration
+- Responsive modern UI
+
+---
+
+# Tech Stack
+
+Frontend:
+- Next.js 16
+- React
+- Tailwind CSS
+
+Backend:
+- Next.js API Routes
+- Prisma ORM
+
+Database:
+- PostgreSQL
+- Supabase
+
+Deployment:
+- Vercel
+
+---
+
+# Database Models
+
+## Product
+Stores product details.
+
+## Warehouse
+Stores warehouse information.
+
+## Inventory
+Tracks:
+- total quantity
+- reserved quantity
+- warehouse allocation
+
+## Reservation
+Tracks:
+- reservation quantity
+- expiry time
+- reservation status
+
+---
+
+# Reservation Lifecycle
+
+1. User reserves inventory
+2. Inventory stock becomes reserved
+3. Reservation expires after timeout
+4. User can:
+   - confirm purchase
+   - cancel reservation
+5. Expired reservations are cleaned automatically
+
+---
+
+# Lazy Expiry Cleanup
+
+For simplicity and reliability in a serverless environment, expired reservations are cleaned lazily during read/write operations instead of using cron jobs or background workers.
+
+This cleanup runs during:
+- reserve operations
+- confirm operations
+- release operations
+- product fetch operations
+
+---
+
+# API Routes
+
+## Products
+GET /api/products
+
+## Reservations
+POST /api/reservations
+
+GET /api/reservations/:id
+
+POST /api/reservations/:id/confirm
+
+POST /api/reservations/:id/release
+
+---
+
+# Local Setup
+
+## Install dependencies
+
+npm install
+
+## Configure environment variables
+
+Create a `.env` file:
+
+DATABASE_URL=your_database_url
+
+DIRECT_URL=your_direct_database_url
+
+## Run database migrations
+
+npx prisma migrate dev
+
+## Seed database
+
+npm run seed
+
+## Start development server
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+# Deployment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Frontend deployed on Vercel.
 
-## Learn More
+Database hosted on Supabase.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Future Improvements
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Advanced concurrency locking
+- Admin inventory dashboard
+- User authentication
+- Reservation analytics
+- Optimistic UI updates
+- WebSocket realtime inventory updates
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Author
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built by Anuhya
